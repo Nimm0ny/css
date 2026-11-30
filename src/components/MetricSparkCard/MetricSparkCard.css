@@ -1,0 +1,69 @@
+@layer recipes {
+  .nc-metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 220px;
+  }
+
+  .nc-metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .nc-metric-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .nc-metric-delta {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    background-color: var(--layer-sunken-mix);
+    color: var(--color-text-secondary);
+  }
+
+  .nc-metric-delta[data-trend='up'] {
+    color: var(--color-positive);
+  }
+
+  .nc-metric-delta[data-trend='down'] {
+    color: var(--color-danger);
+  }
+
+  .nc-metric-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .nc-metric-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
+  }
+
+  .nc-metric-unit {
+    font-size: 12px;
+    color: var(--color-text-meta);
+  }
+
+  .nc-metric-spark {
+    width: 100%;
+    height: 44px;
+    display: block;
+    overflow: visible;
+  }
+}

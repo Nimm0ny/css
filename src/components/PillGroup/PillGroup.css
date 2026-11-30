@@ -1,0 +1,73 @@
+@layer recipes {
+  .nc-pill-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background-color: var(--layer-sunken-mix);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .nc-pill-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-spring);
+  }
+
+  .nc-pill-group[data-size='sm'] .nc-pill-item {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .nc-pill-group[data-size='md'] .nc-pill-item {
+    height: 30px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+
+  /* Invisible 44px touch target without inflating visual capsule height */
+  .nc-pill-item::after {
+    content: '';
+    position: absolute;
+    inset-block: calc((var(--hit-target-min) - 100%) / -2);
+    inset-inline: 0;
+  }
+
+  .nc-pill-item:hover:not([aria-checked='true']) {
+    color: var(--color-text-primary);
+    background-color: var(--color-border-subtle);
+  }
+
+  .nc-pill-item[aria-checked='true'] {
+    background-color: var(--color-selection-soft);
+    color: var(--color-brand-primary);
+    font-weight: 600;
+  }
+
+  .nc-pill-item[aria-checked='true']:hover {
+    background-color: var(--color-selection-soft-hover);
+  }
+
+  .nc-pill-item:active {
+    transform: scale(0.96);
+  }
+
+  .nc-pill-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.78;
+  }
+}
