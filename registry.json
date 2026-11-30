@@ -7,70 +7,12 @@
   "themes": ["light", "paper", "dark"],
   "components": [
     {
-      "name": "Surface",
-      "category": "primitives",
-      "description": "Layer-aware container primitive supporting L0/L1/L2/sunken hierarchy.",
-      "files": [
-        "src/components/Surface/Surface.tsx",
-        "src/components/Surface/Surface.stories.tsx"
-      ],
-      "cssVars": [
-        "--layer-bg",
-        "--layer-mid",
-        "--layer-fg",
-        "--layer-sunken-mix",
-        "--color-border-subtle",
-        "--shadow-card",
-        "--radius-lg"
-      ],
-      "dependencies": []
-    },
-    {
-      "name": "PillGroup",
-      "category": "components",
-      "description": "Accessible segmented capsule selector with spring press feedback and 44px touch target.",
-      "files": [
-        "src/components/PillGroup/PillGroup.tsx",
-        "src/components/PillGroup/PillGroup.css",
-        "src/components/PillGroup/PillGroup.stories.tsx"
-      ],
-      "cssVars": [
-        "--layer-sunken-mix",
-        "--color-border-subtle",
-        "--color-text-primary",
-        "--color-text-secondary",
-        "--color-brand-primary",
-        "--color-selection-soft",
-        "--color-selection-soft-hover",
-        "--hit-target-min",
-        "--radius-pill"
-      ],
-      "dependencies": []
-    },
-    {
-      "name": "MetricSparkCard",
-      "category": "components",
-      "description": "Lightweight stat card with pure SVG sparkline adapting to OKLCH theme tokens.",
-      "files": [
-        "src/components/MetricSparkCard/MetricSparkCard.tsx",
-        "src/components/MetricSparkCard/MetricSparkCard.css",
-        "src/components/MetricSparkCard/MetricSparkCard.stories.tsx"
-      ],
-      "cssVars": [
-        "--color-brand-primary",
-        "--color-text-primary",
-        "--color-text-secondary",
-        "--color-text-meta",
-        "--color-positive",
-        "--color-danger",
-        "--layer-sunken-mix"
-      ],
-      "dependencies": ["Surface"]
-    },
-    {
+      "issue": "01",
       "name": "SchedulePaymentCard",
-      "category": "components",
-      "description": "Interactive payment scheduling tray with fluid height transitions, multi-level drill-down sheets, and calendar picker.",
+      "titleZh": "预约付款与流体下钻托盘",
+      "category": "motion",
+      "tags": ["motion", "tray", "calendar", "sheet-stack", "switch"],
+      "description": "流体高度过渡、双层纸叠下钻、内置月历与弹性开关的支付预约交互托盘。",
       "files": [
         "src/components/SchedulePaymentCard/SchedulePaymentCard.tsx",
         "src/components/SchedulePaymentCard/SchedulePaymentCard.css",
@@ -78,8 +20,7 @@
         "src/components/SchedulePaymentCard/ScheduleSection.css",
         "src/components/SchedulePaymentCard/SchedulePickers.tsx",
         "src/components/SchedulePaymentCard/SchedulePickers.css",
-        "src/components/SchedulePaymentCard/icons.tsx",
-        "src/components/SchedulePaymentCard/SchedulePaymentCard.stories.tsx"
+        "src/components/SchedulePaymentCard/icons.tsx"
       ],
       "cssVars": [
         "--layer-fg",
@@ -99,6 +40,73 @@
         "--shadow-thumb",
         "--hit-target-min",
         "--radius-pill"
+      ],
+      "dependencies": []
+    },
+    {
+      "issue": "02",
+      "name": "PillGroup",
+      "titleZh": "弹性胶囊分段选择器",
+      "category": "primitives",
+      "tags": ["capsule", "radiogroup", "spring", "filter", "44px-hit"],
+      "description": "支持方向键导航、计数徽标、44px 隐形触控热区与弹性按压反馈的胶囊选择器。",
+      "files": [
+        "src/components/PillGroup/PillGroup.tsx",
+        "src/components/PillGroup/PillGroup.css"
+      ],
+      "cssVars": [
+        "--layer-sunken-mix",
+        "--color-border-subtle",
+        "--color-text-primary",
+        "--color-text-secondary",
+        "--color-brand-primary",
+        "--color-selection-soft",
+        "--color-selection-soft-hover",
+        "--hit-target-min",
+        "--radius-pill"
+      ],
+      "dependencies": []
+    },
+    {
+      "issue": "03",
+      "name": "MetricSparkCard",
+      "titleZh": "轻量趋势折线指标卡",
+      "category": "charts",
+      "tags": ["chart", "svg", "sparkline", "card", "data"],
+      "description": "零图表库依赖的原生 SVG 趋势折线与渐变填充卡片，自动适配三主题色彩。",
+      "files": [
+        "src/components/MetricSparkCard/MetricSparkCard.tsx",
+        "src/components/MetricSparkCard/MetricSparkCard.css"
+      ],
+      "cssVars": [
+        "--color-brand-primary",
+        "--color-text-primary",
+        "--color-text-secondary",
+        "--color-text-meta",
+        "--color-positive",
+        "--color-danger",
+        "--layer-sunken-mix"
+      ],
+      "dependencies": ["Surface"]
+    },
+    {
+      "issue": "04",
+      "name": "Surface",
+      "titleZh": "四阶表面层次容器",
+      "category": "primitives",
+      "tags": ["surface", "layout", "oklch", "hierarchy"],
+      "description": "遵循 L0 / L1 / L2 / sunken 四阶明度梯度的基础承载容器原语。",
+      "files": [
+        "src/components/Surface/Surface.tsx"
+      ],
+      "cssVars": [
+        "--layer-bg",
+        "--layer-mid",
+        "--layer-fg",
+        "--layer-sunken-mix",
+        "--color-border-subtle",
+        "--shadow-card",
+        "--radius-lg"
       ],
       "dependencies": []
     }

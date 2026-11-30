@@ -1,6 +1,6 @@
 node_modules/
 dist/
-storybook-static/
+dist-gallery/
 *.log
 .DS_Store
 .env

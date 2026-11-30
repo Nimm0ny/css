@@ -10,7 +10,8 @@
     "declaration": true,
     "isolatedModules": true,
     "esModuleInterop": true,
+    "resolveJsonModule": true,
     "types": ["vite/client"]
   },
-  "include": ["src", ".storybook"]
+  "include": ["src", "gallery"]
 }

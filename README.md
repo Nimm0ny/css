@@ -1,14 +1,15 @@
 # @nimm0ny/css
 
-轻量级本地前端设计库与 Agent 组件工坊：基于原生 CSS `@layer`、OKLCH 三主题（`light / paper / dark`）、React 19 原语与 Storybook 交互式验收画廊。
+轻量级本地前端设计库与杂志书架式组件画廊：基于原生 CSS `@layer`、OKLCH 三主题（`light / paper / dark`）、React 19 原语与自建 `details.so` 风格交互画廊。
 
 ## 快速开始
 
 ```bash
 pnpm install
-pnpm dev          # 启动 Storybook (http://localhost:6006)
-pnpm typecheck    # TypeScript 类型检查
-pnpm build        # 构建 ESM + .d.ts + CSS 产物
+pnpm dev            # 启动杂志书架画廊 (http://localhost:6006)
+pnpm typecheck      # TypeScript 类型检查
+pnpm build          # 构建 ESM + .d.ts + CSS 库产物
+pnpm build-gallery  # 构建静态画廊站点
 ```
 
 ## 文档与契约
