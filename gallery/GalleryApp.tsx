@@ -1,14 +1,21 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { PillGroup } from '@nimm0ny/css';
 import {
-  ALL_TAGS,
   CATALOG_ITEMS,
   CATEGORY_LABELS,
   type CatalogCategory,
   type StudyCatalogItem,
 } from './catalog';
-import { DetailModal, type GalleryTheme } from './DetailModal';
-import { SearchIcon } from './GalleryIcons';
+import { DetailPane } from './DetailPane';
+import {
+  ChartIcon,
+  CodeIcon,
+  LayersIcon,
+  SearchIcon,
+  SparklesIcon,
+  StarIcon,
+} from './GalleryIcons';
+import type { GalleryTheme } from './LiveStudyFrame';
 import { ShelfCard } from './ShelfCard';
 import './GalleryApp.css';
 
@@ -25,7 +32,7 @@ const DRAFT_STUDY_TEMPLATE: StudyCatalogItem = {
   titleZh: '新建实时 HTML/CSS 碎片',
   category: 'studies',
   tags: ['pure-css', 'live-study'],
-  description: '在下方粘贴或编写纯 HTML 与 CSS，上方实时渲染预览。开发态支持一键保存到 src/studies/ 并自动入库。',
+  description: '在右侧编辑 HTML / CSS，左侧实时渲染。开发态支持一键保存至 src/studies/。',
   files: [],
   cssVars: [],
   html: [
@@ -39,7 +46,7 @@ const DRAFT_STUDY_TEMPLATE: StudyCatalogItem = {
     '  display: inline-flex;',
     '  align-items: center;',
     '  gap: 8px;',
-    '  padding: 10px 18px;',
+    '  padding: 11px 20px;',
     '  border-radius: 999px;',
     '  background: var(--color-brand-primary);',
     '  color: var(--color-brand-contrast);',
@@ -69,9 +76,9 @@ function readTheme(): GalleryTheme {
       return saved;
     }
   } catch {
-    return 'paper';
+    return 'dark';
   }
-  return 'paper';
+  return 'dark';
 }
 
 function readHashItem(): string | null {
@@ -82,7 +89,6 @@ function readHashItem(): string | null {
 export function GalleryApp(): ReactElement {
   const [theme, setTheme] = useState<GalleryTheme>(readTheme);
   const [tab, setTab] = useState<FilterTab>('all');
-  const [activeTag, setActiveTag] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [starredList, setStarredList] = useState<string[]>(readStarred);
   const [openName, setOpenName] = useState<string | null>(readHashItem);
@@ -146,7 +152,7 @@ export function GalleryApp(): ReactElement {
     setOpenName(name);
   };
 
-  const closeModal = (): void => {
+  const goBack = (): void => {
     setDraftOpen(false);
     if (window.location.hash) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -154,15 +160,20 @@ export function GalleryApp(): ReactElement {
     setOpenName(null);
   };
 
+  const selectTab = (nextTab: FilterTab): void => {
+    setTab(nextTab);
+    if (openName || draftOpen) {
+      goBack();
+    }
+  };
+
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     return CATALOG_ITEMS.filter((item) => {
       if (tab === 'starred' && !starredSet.has(item.name)) return false;
       if (tab !== 'all' && tab !== 'starred' && item.category !== tab) return false;
-      if (activeTag && !item.tags.includes(activeTag)) return false;
       if (!q) return true;
       const haystack = [
-        item.issue,
         item.name,
         item.titleZh,
         item.description,
@@ -179,7 +190,7 @@ export function GalleryApp(): ReactElement {
       }
       return a.issue.localeCompare(b.issue);
     });
-  }, [tab, activeTag, query, starredSet]);
+  }, [tab, query, starredSet]);
 
   const activeItem = useMemo(
     () =>
@@ -190,146 +201,132 @@ export function GalleryApp(): ReactElement {
     [openName],
   );
 
-  const counts = useMemo(
-    () => ({
-      all: CATALOG_ITEMS.length,
-      starred: starredList.length,
-      motion: CATALOG_ITEMS.filter((i) => i.category === 'motion').length,
-      primitives: CATALOG_ITEMS.filter((i) => i.category === 'primitives').length,
-      charts: CATALOG_ITEMS.filter((i) => i.category === 'charts').length,
-      studies: CATALOG_ITEMS.filter((i) => i.category === 'studies').length,
-    }),
-    [starredList.length],
-  );
+  const navItems: readonly { id: FilterTab; label: string; icon: ReactElement }[] = [
+    { id: 'all', label: 'All', icon: <LayersIcon size={15} /> },
+    { id: 'starred', label: 'Starred', icon: <StarIcon size={15} /> },
+    { id: 'motion', label: CATEGORY_LABELS.motion, icon: <SparklesIcon size={15} /> },
+    { id: 'primitives', label: CATEGORY_LABELS.primitives, icon: <LayersIcon size={15} /> },
+    { id: 'charts', label: CATEGORY_LABELS.charts, icon: <ChartIcon size={15} /> },
+    { id: 'studies', label: CATEGORY_LABELS.studies, icon: <CodeIcon size={15} /> },
+  ];
+
+  const showingDetail = Boolean(draftOpen || activeItem);
 
   return (
     <div className="nc-gal-root" data-theme={theme}>
-      <div className="nc-gal-container">
-        <header className="nc-gal-masthead">
-          <div className="nc-gal-brand">
-            <span className="nc-gal-vol">VOL. 01 · ARCHIVE</span>
-            <h1>NIMM0NY / CSS</h1>
-            <p>高信噪比轻量前端设计与实时沙盒杂志书架 · OKLCH 三主题</p>
-          </div>
+      <header className="nc-gal-topbar">
+        <button type="button" className="nc-gal-logo" onClick={() => selectTab('all')}>
+          <span className="nc-gal-logo-mark" aria-hidden="true" />
+          <span>nimm0ny</span>
+          <span className="nc-gal-logo-sub">/ css</span>
+        </button>
 
-          <div className="nc-gal-top-tools">
-            <label className="nc-gal-search">
-              <SearchIcon size={15} />
-              <input
-                ref={searchRef}
-                type="search"
-                value={query}
-                placeholder="搜组件、标签或 --css 变量…"
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              <kbd>/</kbd>
-            </label>
-
-            <button
-              type="button"
-              className="nc-gal-new-btn"
-              onClick={() => {
-                setOpenName(null);
-                setDraftOpen(true);
+        <div className="nc-gal-top-right">
+          <label className="nc-gal-search">
+            <SearchIcon size={14} />
+            <input
+              ref={searchRef}
+              type="search"
+              value={query}
+              placeholder="Search components, tags, --tokens..."
+              onChange={(e) => {
+                setQuery(e.target.value);
+                if (showingDetail) goBack();
               }}
-            >
-              + 实时沙盒
-            </button>
+            />
+            <kbd>/</kbd>
+          </label>
 
+          <button
+            type="button"
+            className="nc-gal-create-btn"
+            onClick={() => {
+              setOpenName(null);
+              setDraftOpen(true);
+            }}
+          >
+            + Create
+          </button>
+
+          {!showingDetail && (
             <PillGroup
               size="sm"
               ariaLabel="全局主题"
               value={theme}
               onChange={setTheme}
               options={[
-                { value: 'light', label: 'Light' },
-                { value: 'paper', label: 'Paper' },
                 { value: 'dark', label: 'Dark' },
+                { value: 'paper', label: 'Paper' },
+                { value: 'light', label: 'Light' },
               ]}
             />
-          </div>
-        </header>
+          )}
+        </div>
+      </header>
 
-        <section className="nc-gal-toolbar" aria-label="分类与标签筛选">
-          <PillGroup
-            size="md"
-            ariaLabel="组件分类"
-            value={tab}
-            onChange={setTab}
-            options={[
-              { value: 'all', label: '全部陈列', count: counts.all },
-              { value: 'starred', label: '星标收藏', count: counts.starred },
-              { value: 'motion', label: CATEGORY_LABELS.motion, count: counts.motion },
-              { value: 'primitives', label: CATEGORY_LABELS.primitives, count: counts.primitives },
-              { value: 'charts', label: CATEGORY_LABELS.charts, count: counts.charts },
-              { value: 'studies', label: CATEGORY_LABELS.studies, count: counts.studies },
-            ]}
-          />
-
-          <div className="nc-gal-tag-rail">
-            {ALL_TAGS.map((tag) => {
-              const selected = activeTag === tag;
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  className="nc-gal-tag-btn"
-                  aria-pressed={selected}
-                  onClick={() => setActiveTag(selected ? null : tag)}
-                >
-                  #{tag}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {filteredItems.length > 0 ? (
-          <main className="nc-gal-grid">
-            {filteredItems.map((item) => (
-              <ShelfCard
-                key={item.name}
-                item={item}
-                theme={theme}
-                starred={starredSet.has(item.name)}
-                onToggleStar={toggleStar}
-                onOpen={openItem}
-              />
+      <div className="nc-gal-shell">
+        <aside className="nc-gal-rail" aria-label="组件分类">
+          <nav className="nc-gal-nav">
+            {navItems.map((nav) => (
+              <button
+                key={nav.id}
+                type="button"
+                className="nc-gal-nav-item"
+                aria-current={!showingDetail && tab === nav.id ? 'page' : undefined}
+                onClick={() => selectTab(nav.id)}
+              >
+                {nav.icon}
+                <span>{nav.label}</span>
+              </button>
             ))}
-          </main>
-        ) : (
-          <div className="nc-gal-empty">
-            <p>没有找到匹配的组件或 CSS 变量。</p>
-            <button
-              type="button"
-              className="nc-gal-reset-btn"
-              onClick={() => {
-                setTab('all');
-                setActiveTag(null);
-                setQuery('');
-              }}
-            >
-              重置筛选条件
-            </button>
-          </div>
-        )}
-      </div>
+          </nav>
+        </aside>
 
-      {(draftOpen || activeItem) && (
-        <DetailModal
-          item={draftOpen ? DRAFT_STUDY_TEMPLATE : activeItem!}
-          theme={theme}
-          starred={activeItem ? starredSet.has(activeItem.name) : false}
-          isDraftStudy={draftOpen}
-          onThemeChange={setTheme}
-          onToggleStar={toggleStar}
-          onClose={closeModal}
-          onCreatedStudy={(slug) => {
-            setDraftOpen(false);
-            openItem(slug);
-          }}
-        />
-      )}
+        <main className="nc-gal-main">
+          {showingDetail ? (
+            <DetailPane
+              item={draftOpen ? DRAFT_STUDY_TEMPLATE : activeItem!}
+              theme={theme}
+              starred={activeItem ? starredSet.has(activeItem.name) : false}
+              isDraftStudy={draftOpen}
+              onThemeChange={setTheme}
+              onToggleStar={toggleStar}
+              onBack={goBack}
+              onCreatedStudy={(slug) => {
+                setDraftOpen(false);
+                openItem(slug);
+              }}
+            />
+          ) : filteredItems.length > 0 ? (
+            <div className="nc-gal-grid">
+              {filteredItems.map((item) => (
+                <ShelfCard
+                  key={item.name}
+                  item={item}
+                  theme={theme}
+                  starred={starredSet.has(item.name)}
+                  onToggleStar={toggleStar}
+                  onOpen={openItem}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="nc-gal-empty">
+              <p>没有找到匹配的组件。</p>
+              <button
+                type="button"
+                className="nc-gal-reset-btn"
+                onClick={() => {
+                  setTab('all');
+                  setQuery('');
+                }}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   );
 }

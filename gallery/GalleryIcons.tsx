@@ -5,6 +5,13 @@ interface IconProps {
   filled?: boolean;
 }
 
+const STAR_PATH =
+  'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16' +
+  'l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878' +
+  'l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0' +
+  'L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879' +
+  'L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z';
+
 export function SearchIcon({ size = 15 }: IconProps): ReactElement {
   return (
     <svg
@@ -24,13 +31,6 @@ export function SearchIcon({ size = 15 }: IconProps): ReactElement {
   );
 }
 
-const STAR_PATH =
-  'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16' +
-  'l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878' +
-  'l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0' +
-  'L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879' +
-  'L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z';
-
 export function StarIcon({ size = 14, filled = false }: IconProps): ReactElement {
   return (
     <svg
@@ -49,7 +49,7 @@ export function StarIcon({ size = 14, filled = false }: IconProps): ReactElement
   );
 }
 
-export function ExpandIcon({ size = 14 }: IconProps): ReactElement {
+export function ArrowLeftIcon({ size = 15 }: IconProps): ReactElement {
   return (
     <svg
       width={size}
@@ -57,15 +57,13 @@ export function ExpandIcon({ size = 14 }: IconProps): ReactElement {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M15 3h6v6" />
-      <path d="m21 3-7 7" />
-      <path d="M9 21H3v-6" />
-      <path d="m3 21 7-7" />
+      <path d="m12 19-7-7 7-7" />
+      <path d="M19 12H5" />
     </svg>
   );
 }
@@ -107,7 +105,7 @@ export function CheckIcon({ size = 14 }: IconProps): ReactElement {
   );
 }
 
-export function CloseIcon({ size = 16 }: IconProps): ReactElement {
+export function LayersIcon({ size = 15 }: IconProps): ReactElement {
   return (
     <svg
       width={size}
@@ -115,13 +113,71 @@ export function CloseIcon({ size = 16 }: IconProps): ReactElement {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
+      <rect width="7" height="7" x="3" y="3" rx="1" />
+      <rect width="7" height="7" x="14" y="3" rx="1" />
+      <rect width="7" height="7" x="14" y="14" rx="1" />
+      <rect width="7" height="7" x="3" y="14" rx="1" />
+    </svg>
+  );
+}
+
+export function SparklesIcon({ size = 15 }: IconProps): ReactElement {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" />
+    </svg>
+  );
+}
+
+export function ChartIcon({ size = 15 }: IconProps): ReactElement {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 3v18h18" />
+      <path d="m19 9-5 5-4-4-3 3" />
+    </svg>
+  );
+}
+
+export function CodeIcon({ size = 15 }: IconProps): ReactElement {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m16 18 6-6-6-6" />
+      <path d="m8 6-6 6 6 6" />
     </svg>
   );
 }

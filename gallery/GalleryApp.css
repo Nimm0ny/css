@@ -7,66 +7,46 @@
     transition: background-color 180ms ease, color 180ms ease;
   }
 
-  .nc-gal-container {
-    max-width: 1280px;
-    margin-inline: auto;
-    padding: 36px 28px 72px;
-  }
-
-  .nc-gal-masthead {
+  .nc-gal-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 62px;
+    padding-inline: 24px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding-bottom: 24px;
+    gap: 16px;
+    background: var(--layer-bg);
     border-bottom: 1px solid var(--color-border-subtle);
   }
 
-  .nc-gal-vol {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--color-text-meta);
-    margin-bottom: 6px;
-  }
-
-  .nc-gal-brand h1 {
-    margin: 0;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-  }
-
-  .nc-gal-brand p {
-    margin: 6px 0 0;
-    font-size: 13.5px;
-    color: var(--color-text-secondary);
-  }
-
-  .nc-gal-top-tools {
-    display: flex;
-    flex-wrap: wrap;
+  .nc-gal-logo {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
   }
 
-  .nc-gal-new-btn {
-    height: 34px;
-    padding-inline: 14px;
-    border-radius: var(--radius-pill);
+  .nc-gal-logo-mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
     background: var(--color-brand-primary);
-    color: var(--color-brand-contrast);
-    font-size: 12.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: opacity var(--duration-fast) var(--ease-out);
   }
 
-  .nc-gal-new-btn:hover {
-    opacity: 0.9;
+  .nc-gal-logo-sub {
+    font-weight: 500;
+    color: var(--color-text-meta);
+  }
+
+  .nc-gal-top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
   .nc-gal-search {
@@ -74,10 +54,10 @@
     align-items: center;
     gap: 8px;
     height: 34px;
-    width: min(300px, 100%);
+    width: min(280px, 42vw);
     padding: 0 10px 0 12px;
-    border-radius: var(--radius-pill);
-    background: var(--layer-fg);
+    border-radius: 10px;
+    background: var(--layer-mid);
     border: 1px solid var(--color-border-subtle);
     color: var(--color-text-secondary);
     transition: border-color var(--duration-fast) var(--ease-out);
@@ -106,126 +86,100 @@
     color: var(--color-text-meta);
   }
 
-  .nc-gal-toolbar {
+  .nc-gal-create-btn {
+    height: 34px;
+    padding-inline: 14px;
+    border-radius: 10px;
+    background: var(--color-brand-primary);
+    color: var(--color-brand-contrast);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .nc-gal-create-btn:hover {
+    opacity: 0.9;
+  }
+
+  .nc-gal-shell {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    min-height: calc(100svh - 62px);
+  }
+
+  .nc-gal-rail {
+    padding: 20px 14px;
+    border-right: 1px solid var(--color-border-subtle);
+  }
+
+  .nc-gal-nav {
+    position: sticky;
+    top: 82px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-block: 22px 28px;
+    gap: 4px;
   }
 
-  .nc-gal-tag-rail {
+  .nc-gal-nav-item {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .nc-gal-tag-btn {
-    height: 26px;
-    padding-inline: 10px;
-    border-radius: var(--radius-pill);
-    font-family: var(--font-mono);
-    font-size: 11.5px;
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    padding-inline: 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
     color: var(--color-text-secondary);
-    background: var(--layer-mid);
-    border: 1px solid var(--color-border-subtle);
+    text-align: left;
     transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
   }
 
-  .nc-gal-tag-btn:hover {
+  .nc-gal-nav-item:hover {
+    background: var(--layer-mid);
     color: var(--color-text-primary);
-    background: var(--layer-sunken-mix);
   }
 
-  .nc-gal-tag-btn[aria-pressed='true'] {
-    background: var(--color-selection-soft);
-    color: var(--color-brand-primary);
-    border-color: var(--color-brand-primary);
+  .nc-gal-nav-item[aria-current='page'] {
+    background: var(--layer-fg);
+    color: var(--color-text-primary);
     font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+  }
+
+  .nc-gal-main {
+    padding: 24px 28px 64px;
+    min-width: 0;
   }
 
   .nc-gal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
   }
 
   .nc-gal-card {
     display: flex;
     flex-direction: column;
-    background: var(--layer-fg);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: 20px;
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-    transition: transform var(--duration-normal) var(--ease-spring), box-shadow var(--duration-fast) var(--ease-out);
-  }
-
-  .nc-gal-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-floating);
-  }
-
-  .nc-gal-card-top {
-    display: flex;
-    align-items: center;
     gap: 8px;
-    padding: 12px 14px 10px;
-  }
-
-  .nc-gal-issue {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--color-text-meta);
-  }
-
-  .nc-gal-cat {
-    margin-right: auto;
-    font-size: 11.5px;
-    font-weight: 500;
-    padding: 2px 8px;
-    border-radius: var(--radius-pill);
-    background: var(--layer-sunken-mix);
-    color: var(--color-text-secondary);
-  }
-
-  .nc-gal-icon-btn {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    color: var(--color-text-secondary);
-    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
-  }
-
-  .nc-gal-icon-btn::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-  }
-
-  .nc-gal-icon-btn:hover {
-    background: var(--layer-sunken-mix);
-    color: var(--color-text-primary);
-  }
-
-  .nc-gal-icon-btn[data-starred='true'] {
-    color: var(--color-warning);
   }
 
   .nc-gal-stage {
     position: relative;
-    height: 310px;
-    margin-inline: 12px;
-    border-radius: 14px;
-    background: var(--layer-mid);
+    height: 260px;
+    border-radius: 16px;
+    background: var(--layer-fg);
     border: 1px solid var(--color-border-subtle);
     display: grid;
     place-items: center;
     overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-normal) var(--ease-spring);
+  }
+
+  .nc-gal-stage:hover {
+    border-color: var(--color-border-strong);
+    transform: translateY(-2px);
   }
 
   .nc-gal-stage-inner {
@@ -234,63 +188,81 @@
     transform-origin: center center;
   }
 
+  .nc-gal-study-wrap {
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+  }
+
+  .nc-gal-study-wrap .nc-study-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: transparent;
+  }
+
   .nc-gal-card-foot {
-    padding: 14px 16px 16px;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-inline: 4px;
   }
 
   .nc-gal-card-link {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
     text-align: left;
-    width: 100%;
   }
 
-  .nc-gal-card-titles {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .nc-gal-card-titles h2 {
-    margin: 0;
-    font-size: 15.5px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .nc-gal-card-title {
+    font-size: 13.5px;
+    font-weight: 500;
     color: var(--color-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .nc-gal-card-symbol {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--color-text-meta);
   }
 
-  .nc-gal-open-hint {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--color-brand-primary);
-    white-space: nowrap;
-  }
-
-  .nc-gal-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .nc-gal-tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
+  .nc-gal-star-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
     color: var(--color-text-meta);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+
+  .nc-gal-star-btn::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+  }
+
+  .nc-gal-card:hover .nc-gal-star-btn,
+  .nc-gal-star-btn[data-starred='true'],
+  .nc-gal-star-btn:focus-visible {
+    opacity: 1;
+  }
+
+  .nc-gal-star-btn[data-starred='true'] {
+    color: var(--color-warning);
   }
 
   .nc-gal-empty {
-    padding: 64px 20px;
+    padding: 80px 20px;
     text-align: center;
     color: var(--color-text-secondary);
     display: grid;
@@ -301,10 +273,38 @@
   .nc-gal-reset-btn {
     height: 32px;
     padding-inline: 16px;
-    border-radius: var(--radius-pill);
-    background: var(--color-selection-soft);
-    color: var(--color-brand-primary);
+    border-radius: 8px;
+    background: var(--layer-fg);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
+  }
+
+  @media (width <= 760px) {
+    .nc-gal-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .nc-gal-rail {
+      border-right: 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding: 10px 14px;
+    }
+
+    .nc-gal-nav {
+      position: static;
+      flex-direction: row;
+      overflow-x: auto;
+    }
+
+    .nc-gal-nav-item {
+      white-space: nowrap;
+      height: 32px;
+    }
+
+    .nc-gal-main {
+      padding: 16px;
+    }
   }
 }

@@ -1,4 +1,7 @@
-import type { ComponentPreviewSpec, ComponentVariantSpec } from '../src/components/SchedulePaymentCard/SchedulePaymentCard.preview';
+import type {
+  ComponentPreviewSpec,
+  ComponentVariantSpec,
+} from '../src/components/SchedulePaymentCard/SchedulePaymentCard.preview';
 import registryData from '../registry.json';
 
 export type CatalogCategory = 'motion' | 'primitives' | 'charts' | 'studies';
@@ -16,6 +19,7 @@ export interface ComponentCatalogItem {
   dependencies: readonly string[];
   previewScale: number;
   variants: readonly ComponentVariantSpec[];
+  loadSources: () => Promise<{ tsx: string; css: string }>;
 }
 
 export interface StudyCatalogItem {
@@ -64,6 +68,11 @@ const componentMetaModules = import.meta.glob<{ default: RawComponentMeta }>(
 const componentPreviewModules = import.meta.glob<{ previewConfig: ComponentPreviewSpec }>(
   '../src/components/*/*.preview.tsx',
   { eager: true },
+);
+
+const componentRawModules = import.meta.glob<string>(
+  '../src/components/**/*.{tsx,css}',
+  { eager: false, query: '?raw', import: 'default' },
 );
 
 const studyMetaModules = import.meta.glob<{ default: RawStudyMeta }>(
@@ -115,6 +124,23 @@ const discoveredComponents: ComponentCatalogItem[] = Object.entries(componentMet
         };
     const files = registryFilesByName.get(meta.name) ?? [];
 
+    const loadSources = async (): Promise<{ tsx: string; css: string }> => {
+      const folderPrefix = `../src/components/${folder}/`;
+      const tsxKeys = Object.keys(componentRawModules)
+        .filter((k) => k.startsWith(folderPrefix) && k.endsWith('.tsx') && !k.endsWith('.preview.tsx'))
+        .sort();
+      const cssKeys = Object.keys(componentRawModules)
+        .filter((k) => k.startsWith(folderPrefix) && k.endsWith('.css'))
+        .sort();
+
+      const tsxParts = await Promise.all(tsxKeys.map((k) => componentRawModules[k]()));
+      const cssParts = await Promise.all(cssKeys.map((k) => componentRawModules[k]()));
+      return {
+        tsx: tsxParts.join('\n\n'),
+        css: cssParts.join('\n\n'),
+      };
+    };
+
     return {
       kind: 'component',
       issue: meta.issue,
@@ -128,6 +154,7 @@ const discoveredComponents: ComponentCatalogItem[] = Object.entries(componentMet
       dependencies: meta.dependencies,
       previewScale: preview.previewScale,
       variants: preview.variants,
+      loadSources,
     };
   },
 );
@@ -171,7 +198,3 @@ export const CATALOG_ITEMS: readonly CatalogItem[] = [
   ...discoveredComponents,
   ...discoveredStudies,
 ].sort((a, b) => a.issue.localeCompare(b.issue));
-
-export const ALL_TAGS: readonly string[] = Array.from(
-  new Set(CATALOG_ITEMS.flatMap((item) => item.tags)),
-);
