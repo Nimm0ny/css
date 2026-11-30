@@ -1,0 +1,9 @@
+{
+  "issue": "05",
+  "slug": "join-free-button",
+  "name": "JoinFreeButton",
+  "titleZh": "胶囊箭头微位移按钮（去 AI 味）",
+  "category": "studies",
+  "tags": ["pure-css", "hover", "micro-interaction", "glass", "superellipse"],
+  "description": "Animate the arrow, not the button：固定按钮外框，仅让内部箭头与文案在悬停时做非对称位移动效。"
+}

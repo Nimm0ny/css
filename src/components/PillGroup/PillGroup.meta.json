@@ -1,0 +1,21 @@
+{
+  "issue": "02",
+  "name": "PillGroup",
+  "titleZh": "弹性胶囊分段选择器",
+  "category": "primitives",
+  "tags": ["capsule", "radiogroup", "spring", "filter", "44px-hit"],
+  "description": "支持方向键导航、计数徽标、44px 隐形触控热区与弹性按压反馈的胶囊选择器。",
+  "classPrefix": "nc-pill-",
+  "cssVars": [
+    "--layer-sunken-mix",
+    "--color-border-subtle",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-brand-primary",
+    "--color-selection-soft",
+    "--color-selection-soft-hover",
+    "--hit-target-min",
+    "--radius-pill"
+  ],
+  "dependencies": []
+}

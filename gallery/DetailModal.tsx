@@ -2,9 +2,10 @@ import { useEffect, useState, type ReactElement } from 'react';
 import { PillGroup } from '@nimm0ny/css';
 import { CATEGORY_LABELS, type CatalogItem } from './catalog';
 import { CheckIcon, CloseIcon, CopyIcon, StarIcon } from './GalleryIcons';
+import { LiveStudyEditor, type SandboxTheme } from './LiveStudySandbox';
 import './DetailModal.css';
 
-export type GalleryTheme = 'light' | 'paper' | 'dark';
+export type GalleryTheme = SandboxTheme;
 type ViewportMode = 'auto' | 'mobile';
 type CopyState = 'idle' | 'import' | 'sikao' | string;
 
@@ -12,28 +13,40 @@ export interface DetailModalProps {
   item: CatalogItem;
   theme: GalleryTheme;
   starred: boolean;
+  isDraftStudy?: boolean;
   onThemeChange: (theme: GalleryTheme) => void;
   onToggleStar: (name: string) => void;
   onClose: () => void;
+  onCreatedStudy?: (slug: string) => void;
 }
 
 export function DetailModal({
   item,
   theme,
   starred,
+  isDraftStudy = false,
   onThemeChange,
   onToggleStar,
   onClose,
+  onCreatedStudy,
 }: DetailModalProps): ReactElement {
-  const [variantId, setVariantId] = useState<string>(item.variants[0]?.id ?? 'default');
+  const [variantId, setVariantId] = useState<string>(
+    item.kind === 'component' ? (item.variants[0]?.id ?? 'default') : 'live',
+  );
   const [viewport, setViewport] = useState<ViewportMode>('auto');
   const [copied, setCopied] = useState<CopyState>('idle');
+  const [liveHtml, setLiveHtml] = useState(item.kind === 'study' ? item.html : '');
+  const [liveCss, setLiveCss] = useState(item.kind === 'study' ? item.css : '');
 
   useEffect(() => {
-    setVariantId(item.variants[0]?.id ?? 'default');
+    setVariantId(item.kind === 'component' ? (item.variants[0]?.id ?? 'default') : 'live');
     setViewport('auto');
     setCopied('idle');
-  }, [item.name, item.variants]);
+    if (item.kind === 'study') {
+      setLiveHtml(item.html);
+      setLiveCss(item.css);
+    }
+  }, [item]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
@@ -47,7 +60,9 @@ export function DetailModal({
   }, [onClose]);
 
   const activeVariant =
-    item.variants.find((v) => v.id === variantId) ?? item.variants[0];
+    item.kind === 'component'
+      ? (item.variants.find((v) => v.id === variantId) ?? item.variants[0])
+      : null;
 
   const copyText = (key: CopyState, text: string): void => {
     void navigator.clipboard.writeText(text);
@@ -57,8 +72,15 @@ export function DetailModal({
     }, 1800);
   };
 
-  const importSnippet = `import { ${item.name} } from '@nimm0ny/css';\nimport '@nimm0ny/css/styles.css';`;
-  const sikaoPrompt = `请读取 D:/py_pj/css/registry.json 中的 ${item.name}（文件：${item.files.join(', ')}），按 sikao 的 DESIGN.md 与 @sikao/ui 规范适配迁入当前项目。`;
+  const importSnippet =
+    item.kind === 'component'
+      ? `import { ${item.name} } from '@nimm0ny/css';\nimport '@nimm0ny/css/styles.css';`
+      : `<!-- HTML -->\n${liveHtml}\n\n/* CSS */\n${liveCss}`;
+
+  const sikaoPrompt =
+    item.kind === 'component'
+      ? `请参考 D:/py_pj/css/registry.json 中的 ${item.name}（文件：${item.files.join(', ')}），按 sikao 的 DESIGN.md 与 @sikao/ui 规范适配迁入。`
+      : `请将这段 HTML/CSS 动效碎片按 sikao 的 DESIGN.md 与 AGENTS.md 规范升级为标准 React 组件并加入 @nimm0ny/css：\n\nHTML:\n${liveHtml}\n\nCSS:\n${liveCss}`;
 
   return (
     <div
@@ -79,7 +101,7 @@ export function DetailModal({
             </div>
 
             <div className="nc-gal-modal-controls">
-              {item.variants.length > 1 && (
+              {item.kind === 'component' && item.variants.length > 1 && (
                 <PillGroup
                   size="sm"
                   ariaLabel="组件变体"
@@ -122,11 +144,24 @@ export function DetailModal({
           </header>
 
           <div className="nc-gal-modal-canvas">
-            <div
-              className="nc-gal-viewport-frame"
-              data-viewport={viewport}
-            >
-              {activeVariant?.render()}
+            <div className="nc-gal-viewport-frame" data-viewport={viewport}>
+              {item.kind === 'study' ? (
+                <LiveStudyEditor
+                  initialSlug={item.slug}
+                  initialTitleZh={item.titleZh}
+                  initialHtml={item.html}
+                  initialCss={item.css}
+                  theme={theme}
+                  allowCreateSlug={isDraftStudy}
+                  onChangeCode={(nextHtml, nextCss) => {
+                    setLiveHtml(nextHtml);
+                    setLiveCss(nextCss);
+                  }}
+                  onSaved={(savedSlug) => onCreatedStudy?.(savedSlug)}
+                />
+              ) : (
+                activeVariant?.render()
+              )}
             </div>
           </div>
         </div>
@@ -134,16 +169,18 @@ export function DetailModal({
         <aside className="nc-gal-inspector">
           <div className="nc-gal-inspector-head">
             <span className="nc-gal-cat">{CATEGORY_LABELS[item.category]}</span>
-            <button
-              type="button"
-              className="nc-gal-icon-btn"
-              aria-label={starred ? '取消收藏' : '收藏组件'}
-              aria-pressed={starred}
-              data-starred={starred}
-              onClick={() => onToggleStar(item.name)}
-            >
-              <StarIcon size={15} filled={starred} />
-            </button>
+            {!isDraftStudy && (
+              <button
+                type="button"
+                className="nc-gal-icon-btn"
+                aria-label={starred ? '取消收藏' : '收藏组件'}
+                aria-pressed={starred}
+                data-starred={starred}
+                onClick={() => onToggleStar(item.name)}
+              >
+                <StarIcon size={15} filled={starred} />
+              </button>
+            )}
           </div>
 
           <h2 className="nc-gal-inspector-title">{item.titleZh}</h2>
@@ -157,7 +194,13 @@ export function DetailModal({
               onClick={() => copyText('sikao', sikaoPrompt)}
             >
               {copied === 'sikao' ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-              <span>{copied === 'sikao' ? '已复制迁移指令' : '复制给 sikao 的迁移指令'}</span>
+              <span>
+                {copied === 'sikao'
+                  ? '已复制指令'
+                  : item.kind === 'study'
+                    ? '复制给 Agent 升级组件'
+                    : '复制给 sikao 的迁移指令'}
+              </span>
             </button>
             <button
               type="button"
@@ -165,37 +208,47 @@ export function DetailModal({
               onClick={() => copyText('import', importSnippet)}
             >
               {copied === 'import' ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-              <span>{copied === 'import' ? '已复制 Import' : '复制 ESM Import'}</span>
+              <span>
+                {copied === 'import'
+                  ? '已复制代码'
+                  : item.kind === 'study'
+                    ? '复制 HTML + CSS'
+                    : '复制 ESM Import'}
+              </span>
             </button>
           </div>
 
-          <div className="nc-gal-inspector-section">
-            <h3>源码文件</h3>
-            <ul className="nc-gal-file-list">
-              {item.files.map((file) => (
-                <li key={file}>
-                  <code>{file}</code>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="nc-gal-inspector-section">
-            <h3>依赖的 CSS 变量（点击复制）</h3>
-            <div className="nc-gal-token-list">
-              {item.cssVars.map((token) => (
-                <button
-                  key={token}
-                  type="button"
-                  className="nc-gal-token-chip"
-                  data-copied={copied === token}
-                  onClick={() => copyText(token, `var(${token})`)}
-                >
-                  <code>{copied === token ? '已复制' : token}</code>
-                </button>
-              ))}
+          {item.files.length > 0 && (
+            <div className="nc-gal-inspector-section">
+              <h3>源码文件</h3>
+              <ul className="nc-gal-file-list">
+                {item.files.map((file) => (
+                  <li key={file}>
+                    <code>{file}</code>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          )}
+
+          {item.cssVars.length > 0 && (
+            <div className="nc-gal-inspector-section">
+              <h3>依赖的 CSS 变量（点击复制）</h3>
+              <div className="nc-gal-token-list">
+                {item.cssVars.map((token) => (
+                  <button
+                    key={token}
+                    type="button"
+                    className="nc-gal-token-chip"
+                    data-copied={copied === token}
+                    onClick={() => copyText(token, `var(${token})`)}
+                  >
+                    <code>{copied === token ? '已复制' : token}</code>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </aside>
       </div>
     </div>

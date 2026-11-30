@@ -5,6 +5,7 @@ import {
   CATALOG_ITEMS,
   CATEGORY_LABELS,
   type CatalogCategory,
+  type StudyCatalogItem,
 } from './catalog';
 import { DetailModal, type GalleryTheme } from './DetailModal';
 import { SearchIcon } from './GalleryIcons';
@@ -15,6 +16,39 @@ type FilterTab = 'all' | 'starred' | CatalogCategory;
 
 const STARRED_KEY = 'nimm0ny-css-starred-v1';
 const THEME_KEY = 'nimm0ny-css-theme-v1';
+
+const DRAFT_STUDY_TEMPLATE: StudyCatalogItem = {
+  kind: 'study',
+  issue: 'NEW',
+  slug: 'new-css-study',
+  name: 'LiveSandbox',
+  titleZh: '新建实时 HTML/CSS 碎片',
+  category: 'studies',
+  tags: ['pure-css', 'live-study'],
+  description: '在下方粘贴或编写纯 HTML 与 CSS，上方实时渲染预览。开发态支持一键保存到 src/studies/ 并自动入库。',
+  files: [],
+  cssVars: [],
+  html: [
+    '<button class="btn" type="button">',
+    '  <span class="arrow">→</span>',
+    '  <span>Try live CSS</span>',
+    '</button>',
+  ].join('\n'),
+  css: [
+    '.btn {',
+    '  display: inline-flex;',
+    '  align-items: center;',
+    '  gap: 8px;',
+    '  padding: 10px 18px;',
+    '  border-radius: 999px;',
+    '  background: var(--color-brand-primary);',
+    '  color: var(--color-brand-contrast);',
+    '  font: 600 14px/1 var(--font-sans);',
+    '}',
+    '.btn .arrow { transition: transform 240ms var(--ease-spring); }',
+    '.btn:hover .arrow { transform: translateX(4px); }',
+  ].join('\n'),
+};
 
 function readStarred(): string[] {
   try {
@@ -52,6 +86,7 @@ export function GalleryApp(): ReactElement {
   const [query, setQuery] = useState('');
   const [starredList, setStarredList] = useState<string[]>(readStarred);
   const [openName, setOpenName] = useState<string | null>(readHashItem);
+  const [draftOpen, setDraftOpen] = useState(false);
 
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -86,7 +121,8 @@ export function GalleryApp(): ReactElement {
         e.key === '/' &&
         document.activeElement?.tagName !== 'INPUT' &&
         document.activeElement?.tagName !== 'TEXTAREA' &&
-        !openName
+        !openName &&
+        !draftOpen
       ) {
         e.preventDefault();
         searchRef.current?.focus();
@@ -94,7 +130,7 @@ export function GalleryApp(): ReactElement {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [openName]);
+  }, [openName, draftOpen]);
 
   const starredSet = useMemo(() => new Set(starredList), [starredList]);
 
@@ -105,11 +141,13 @@ export function GalleryApp(): ReactElement {
   };
 
   const openItem = (name: string): void => {
+    setDraftOpen(false);
     window.location.hash = `#/item/${encodeURIComponent(name)}`;
     setOpenName(name);
   };
 
-  const closeItem = (): void => {
+  const closeModal = (): void => {
+    setDraftOpen(false);
     if (window.location.hash) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
@@ -144,7 +182,11 @@ export function GalleryApp(): ReactElement {
   }, [tab, activeTag, query, starredSet]);
 
   const activeItem = useMemo(
-    () => CATALOG_ITEMS.find((item) => item.name === openName) ?? null,
+    () =>
+      CATALOG_ITEMS.find(
+        (item) =>
+          item.name === openName || (item.kind === 'study' && item.slug === openName),
+      ) ?? null,
     [openName],
   );
 
@@ -155,6 +197,7 @@ export function GalleryApp(): ReactElement {
       motion: CATALOG_ITEMS.filter((i) => i.category === 'motion').length,
       primitives: CATALOG_ITEMS.filter((i) => i.category === 'primitives').length,
       charts: CATALOG_ITEMS.filter((i) => i.category === 'charts').length,
+      studies: CATALOG_ITEMS.filter((i) => i.category === 'studies').length,
     }),
     [starredList.length],
   );
@@ -166,7 +209,7 @@ export function GalleryApp(): ReactElement {
           <div className="nc-gal-brand">
             <span className="nc-gal-vol">VOL. 01 · ARCHIVE</span>
             <h1>NIMM0NY / CSS</h1>
-            <p>高信噪比轻量前端设计与动效杂志书架 · OKLCH 三主题</p>
+            <p>高信噪比轻量前端设计与实时沙盒杂志书架 · OKLCH 三主题</p>
           </div>
 
           <div className="nc-gal-top-tools">
@@ -181,6 +224,17 @@ export function GalleryApp(): ReactElement {
               />
               <kbd>/</kbd>
             </label>
+
+            <button
+              type="button"
+              className="nc-gal-new-btn"
+              onClick={() => {
+                setOpenName(null);
+                setDraftOpen(true);
+              }}
+            >
+              + 实时沙盒
+            </button>
 
             <PillGroup
               size="sm"
@@ -208,6 +262,7 @@ export function GalleryApp(): ReactElement {
               { value: 'motion', label: CATEGORY_LABELS.motion, count: counts.motion },
               { value: 'primitives', label: CATEGORY_LABELS.primitives, count: counts.primitives },
               { value: 'charts', label: CATEGORY_LABELS.charts, count: counts.charts },
+              { value: 'studies', label: CATEGORY_LABELS.studies, count: counts.studies },
             ]}
           />
 
@@ -235,6 +290,7 @@ export function GalleryApp(): ReactElement {
               <ShelfCard
                 key={item.name}
                 item={item}
+                theme={theme}
                 starred={starredSet.has(item.name)}
                 onToggleStar={toggleStar}
                 onOpen={openItem}
@@ -259,14 +315,19 @@ export function GalleryApp(): ReactElement {
         )}
       </div>
 
-      {activeItem && (
+      {(draftOpen || activeItem) && (
         <DetailModal
-          item={activeItem}
+          item={draftOpen ? DRAFT_STUDY_TEMPLATE : activeItem!}
           theme={theme}
-          starred={starredSet.has(activeItem.name)}
+          starred={activeItem ? starredSet.has(activeItem.name) : false}
+          isDraftStudy={draftOpen}
           onThemeChange={setTheme}
           onToggleStar={toggleStar}
-          onClose={closeItem}
+          onClose={closeModal}
+          onCreatedStudy={(slug) => {
+            setDraftOpen(false);
+            openItem(slug);
+          }}
         />
       )}
     </div>

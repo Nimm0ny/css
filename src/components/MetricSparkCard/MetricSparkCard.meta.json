@@ -1,0 +1,19 @@
+{
+  "issue": "03",
+  "name": "MetricSparkCard",
+  "titleZh": "轻量趋势折线指标卡",
+  "category": "charts",
+  "tags": ["chart", "svg", "sparkline", "card", "data"],
+  "description": "零图表库依赖的原生 SVG 趋势折线与渐变填充卡片，自动适配三主题色彩。",
+  "classPrefix": "nc-metric-",
+  "cssVars": [
+    "--color-brand-primary",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-text-meta",
+    "--color-positive",
+    "--color-danger",
+    "--layer-sunken-mix"
+  ],
+  "dependencies": ["Surface"]
+}

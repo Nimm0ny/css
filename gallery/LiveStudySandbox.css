@@ -1,0 +1,124 @@
+@layer recipes {
+  .nc-sandbox-preview-only {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: transparent;
+  }
+
+  .nc-sandbox {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nc-sandbox-stage {
+    flex: 1;
+    min-height: 230px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--layer-bg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .nc-sandbox-iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    border: 0;
+    display: block;
+    background: transparent;
+  }
+
+  .nc-sandbox-editors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .nc-sandbox-pane {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--layer-fg);
+  }
+
+  .nc-sandbox-pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-text-meta);
+    background: var(--layer-sunken-mix);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .nc-sandbox-textarea {
+    width: 100%;
+    height: 190px;
+    padding: 10px 12px;
+    border: 0;
+    outline: 0;
+    resize: vertical;
+    background: var(--layer-fg);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    tab-size: 2;
+  }
+
+  .nc-sandbox-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nc-sandbox-input {
+    height: 32px;
+    padding-inline: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--layer-fg);
+    color: var(--color-text-primary);
+    font-size: 12.5px;
+  }
+
+  .nc-sandbox-save-btn {
+    margin-left: auto;
+    height: 32px;
+    padding-inline: 14px;
+    border-radius: var(--radius-pill);
+    background: var(--color-brand-primary);
+    color: var(--color-brand-contrast);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .nc-sandbox-save-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .nc-sandbox-status {
+    font-size: 12px;
+    color: var(--color-positive);
+  }
+
+  @media (width <= 720px) {
+    .nc-sandbox-editors {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,9 +1,11 @@
-import type { ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { CATEGORY_LABELS, type CatalogItem } from './catalog';
 import { ExpandIcon, StarIcon } from './GalleryIcons';
+import { LiveStudyFrame, type SandboxTheme } from './LiveStudySandbox';
 
 export interface ShelfCardProps {
   item: CatalogItem;
+  theme: SandboxTheme;
   starred: boolean;
   onToggleStar: (name: string) => void;
   onOpen: (name: string) => void;
@@ -11,11 +13,29 @@ export interface ShelfCardProps {
 
 export function ShelfCard({
   item,
+  theme,
   starred,
   onToggleStar,
   onOpen,
 }: ShelfCardProps): ReactElement {
-  const primaryVariant = item.variants[0];
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '180px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <article className="nc-gal-card">
@@ -42,17 +62,21 @@ export function ShelfCard({
         </button>
       </header>
 
-      <div className="nc-gal-stage">
-        <div
-          className="nc-gal-stage-inner"
-          style={
-            item.previewScale === 1
-              ? undefined
-              : { transform: `scale(${item.previewScale})` }
-          }
-        >
-          {primaryVariant?.render()}
-        </div>
+      <div className="nc-gal-stage" ref={stageRef}>
+        {inView && item.kind === 'study' ? (
+          <LiveStudyFrame html={item.html} css={item.css} theme={theme} />
+        ) : inView && item.kind === 'component' ? (
+          <div
+            className="nc-gal-stage-inner"
+            style={
+              item.previewScale === 1
+                ? undefined
+                : { transform: `scale(${item.previewScale})` }
+            }
+          >
+            {item.variants[0]?.render()}
+          </div>
+        ) : null}
       </div>
 
       <footer className="nc-gal-card-foot">
@@ -65,7 +89,9 @@ export function ShelfCard({
             <h2>{item.titleZh}</h2>
             <span className="nc-gal-card-symbol">{item.name}</span>
           </div>
-          <span className="nc-gal-open-hint">查看细节 ↗</span>
+          <span className="nc-gal-open-hint">
+            {item.kind === 'study' ? '实时编辑 ↗' : '查看细节 ↗'}
+          </span>
         </button>
         <div className="nc-gal-tags">
           {item.tags.slice(0, 3).map((tag) => (

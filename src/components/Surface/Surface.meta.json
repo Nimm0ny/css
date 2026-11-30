@@ -1,0 +1,19 @@
+{
+  "issue": "04",
+  "name": "Surface",
+  "titleZh": "四阶表面层次容器",
+  "category": "primitives",
+  "tags": ["surface", "layout", "oklch", "hierarchy"],
+  "description": "遵循 L0 / L1 / L2 / sunken 四阶明度梯度的基础承载容器原语。",
+  "classPrefix": "nc-surface",
+  "cssVars": [
+    "--layer-bg",
+    "--layer-mid",
+    "--layer-fg",
+    "--layer-sunken-mix",
+    "--color-border-subtle",
+    "--shadow-card",
+    "--radius-lg"
+  ],
+  "dependencies": []
+}

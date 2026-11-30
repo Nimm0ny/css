@@ -1,0 +1,29 @@
+{
+  "issue": "01",
+  "name": "SchedulePaymentCard",
+  "titleZh": "预约付款与流体下钻托盘",
+  "category": "motion",
+  "tags": ["motion", "tray", "calendar", "sheet-stack", "switch"],
+  "description": "流体高度过渡、双层纸叠下钻、内置月历与弹性开关的支付预约交互托盘。",
+  "classPrefix": "nc-sp-",
+  "cssVars": [
+    "--layer-fg",
+    "--layer-mid",
+    "--layer-sunken-mix",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-border-subtle",
+    "--color-border-strong",
+    "--color-brand-primary",
+    "--color-selection-soft",
+    "--color-positive",
+    "--color-switch-track",
+    "--shadow-card",
+    "--shadow-sheet",
+    "--shadow-action",
+    "--shadow-thumb",
+    "--hit-target-min",
+    "--radius-pill"
+  ],
+  "dependencies": []
+}

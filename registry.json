@@ -4,22 +4,33 @@
   "version": "0.1.0",
   "stylesEntry": "src/styles/index.css",
   "tokensEntry": "src/styles/tokens.css",
-  "themes": ["light", "paper", "dark"],
-  "components": [
+  "themes": [
+    "light",
+    "paper",
+    "dark"
+  ],
+  "items": [
     {
       "issue": "01",
+      "kind": "component",
       "name": "SchedulePaymentCard",
       "titleZh": "预约付款与流体下钻托盘",
       "category": "motion",
-      "tags": ["motion", "tray", "calendar", "sheet-stack", "switch"],
+      "tags": [
+        "motion",
+        "tray",
+        "calendar",
+        "sheet-stack",
+        "switch"
+      ],
       "description": "流体高度过渡、双层纸叠下钻、内置月历与弹性开关的支付预约交互托盘。",
       "files": [
-        "src/components/SchedulePaymentCard/SchedulePaymentCard.tsx",
         "src/components/SchedulePaymentCard/SchedulePaymentCard.css",
-        "src/components/SchedulePaymentCard/ScheduleSection.tsx",
-        "src/components/SchedulePaymentCard/ScheduleSection.css",
-        "src/components/SchedulePaymentCard/SchedulePickers.tsx",
+        "src/components/SchedulePaymentCard/SchedulePaymentCard.tsx",
         "src/components/SchedulePaymentCard/SchedulePickers.css",
+        "src/components/SchedulePaymentCard/SchedulePickers.tsx",
+        "src/components/SchedulePaymentCard/ScheduleSection.css",
+        "src/components/SchedulePaymentCard/ScheduleSection.tsx",
         "src/components/SchedulePaymentCard/icons.tsx"
       ],
       "cssVars": [
@@ -45,14 +56,21 @@
     },
     {
       "issue": "02",
+      "kind": "component",
       "name": "PillGroup",
       "titleZh": "弹性胶囊分段选择器",
       "category": "primitives",
-      "tags": ["capsule", "radiogroup", "spring", "filter", "44px-hit"],
+      "tags": [
+        "capsule",
+        "radiogroup",
+        "spring",
+        "filter",
+        "44px-hit"
+      ],
       "description": "支持方向键导航、计数徽标、44px 隐形触控热区与弹性按压反馈的胶囊选择器。",
       "files": [
-        "src/components/PillGroup/PillGroup.tsx",
-        "src/components/PillGroup/PillGroup.css"
+        "src/components/PillGroup/PillGroup.css",
+        "src/components/PillGroup/PillGroup.tsx"
       ],
       "cssVars": [
         "--layer-sunken-mix",
@@ -69,14 +87,21 @@
     },
     {
       "issue": "03",
+      "kind": "component",
       "name": "MetricSparkCard",
       "titleZh": "轻量趋势折线指标卡",
       "category": "charts",
-      "tags": ["chart", "svg", "sparkline", "card", "data"],
+      "tags": [
+        "chart",
+        "svg",
+        "sparkline",
+        "card",
+        "data"
+      ],
       "description": "零图表库依赖的原生 SVG 趋势折线与渐变填充卡片，自动适配三主题色彩。",
       "files": [
-        "src/components/MetricSparkCard/MetricSparkCard.tsx",
-        "src/components/MetricSparkCard/MetricSparkCard.css"
+        "src/components/MetricSparkCard/MetricSparkCard.css",
+        "src/components/MetricSparkCard/MetricSparkCard.tsx"
       ],
       "cssVars": [
         "--color-brand-primary",
@@ -87,14 +112,22 @@
         "--color-danger",
         "--layer-sunken-mix"
       ],
-      "dependencies": ["Surface"]
+      "dependencies": [
+        "Surface"
+      ]
     },
     {
       "issue": "04",
+      "kind": "component",
       "name": "Surface",
       "titleZh": "四阶表面层次容器",
       "category": "primitives",
-      "tags": ["surface", "layout", "oklch", "hierarchy"],
+      "tags": [
+        "surface",
+        "layout",
+        "oklch",
+        "hierarchy"
+      ],
       "description": "遵循 L0 / L1 / L2 / sunken 四阶明度梯度的基础承载容器原语。",
       "files": [
         "src/components/Surface/Surface.tsx"
@@ -108,6 +141,29 @@
         "--shadow-card",
         "--radius-lg"
       ],
+      "dependencies": []
+    },
+    {
+      "issue": "05",
+      "kind": "study",
+      "slug": "join-free-button",
+      "name": "JoinFreeButton",
+      "titleZh": "胶囊箭头微位移按钮（去 AI 味）",
+      "category": "studies",
+      "tags": [
+        "pure-css",
+        "hover",
+        "micro-interaction",
+        "glass",
+        "superellipse"
+      ],
+      "description": "Animate the arrow, not the button：固定按钮外框，仅让内部箭头与文案在悬停时做非对称位移动效。",
+      "files": [
+        "src/studies/join-free-button/study.html",
+        "src/studies/join-free-button/study.css",
+        "src/studies/join-free-button/study.meta.json"
+      ],
+      "cssVars": [],
       "dependencies": []
     }
   ]

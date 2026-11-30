@@ -29,6 +29,8 @@
     "dev": "vite --port 6006",
     "build": "vite build --config vite.lib.config.ts",
     "build-gallery": "vite build",
+    "gate": "node scripts/gate.mjs",
+    "gate:check": "node scripts/gate.mjs --check",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
