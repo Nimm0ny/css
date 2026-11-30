@@ -1,0 +1,326 @@
+@layer recipes {
+  .nc-sp-tray {
+    --sp-paper: var(--layer-fg);
+    --sp-ink: var(--color-text-primary);
+    --sp-muted: var(--color-text-secondary);
+    --sp-line: var(--color-border-subtle);
+    --sp-edge: var(--color-border-strong);
+    --sp-card: color-mix(in oklch, var(--sp-paper), var(--sp-ink) 1.5%);
+    --sp-tile: var(--layer-sunken-mix);
+    --sp-tray: var(--layer-mid);
+    --sp-ease-sheet: cubic-bezier(0.22, 1, 0.36, 1);
+
+    background: var(--sp-tray);
+    border: 1px solid var(--sp-line);
+    border-radius: 26px;
+    width: min(426px, 100%);
+    padding: 5px 5px 0;
+    color: var(--sp-ink);
+    font: 400 13px/1.4 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nc-sp-tray :is(h1, h2, p) {
+    margin: 0;
+  }
+
+  .nc-sp-tray strong,
+  .nc-sp-tray h1,
+  .nc-sp-tray h2 {
+    font-weight: 600;
+  }
+
+  .nc-sp-tray button:not(:disabled),
+  .nc-sp-tray label[for] {
+    cursor: pointer;
+  }
+
+  .nc-sp-tray button:focus-visible,
+  .nc-sp-tray :is(input, select):focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: -2px;
+  }
+
+  .nc-sp-card {
+    background: var(--sp-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--sp-line);
+    border-radius: 20px;
+    padding: 22px 20px 20px;
+    position: relative;
+  }
+
+  .nc-sp-recipient,
+  .nc-sp-amount-line,
+  .nc-sp-actions,
+  .nc-sp-wallet {
+    display: flex;
+    align-items: center;
+  }
+
+  .nc-sp-recipient {
+    gap: 10px;
+    min-height: 36px;
+    padding-inline: 1px;
+  }
+
+  .nc-sp-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: var(--color-selection-soft);
+    color: var(--color-brand-primary);
+    font-size: 13px;
+    font-weight: 700;
+    overflow: hidden;
+  }
+
+  .nc-sp-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .nc-sp-recipient-copy {
+    line-height: 1;
+    min-width: 0;
+  }
+
+  .nc-sp-recipient-copy h1 {
+    letter-spacing: -0.16px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .nc-sp-recipient-copy p {
+    margin-top: 2px;
+    color: var(--sp-muted);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .nc-sp-wallet {
+    background: var(--sp-tile);
+    border-radius: 9px;
+    flex: none;
+    gap: 7px;
+    margin-left: auto;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .nc-sp-wallet-glyph {
+    border: 1.25px solid var(--sp-muted);
+    border-radius: 2.5px;
+    width: 11px;
+    height: 10px;
+    position: relative;
+  }
+
+  .nc-sp-wallet-glyph::before {
+    content: '';
+    border-top: 1px solid var(--sp-muted);
+    position: absolute;
+    top: 1px;
+    left: 0;
+    right: 0;
+  }
+
+  .nc-sp-wallet-glyph::after {
+    content: '';
+    border: 1px solid var(--sp-muted);
+    background: var(--sp-tile);
+    border-radius: 1.5px;
+    width: 4px;
+    height: 3px;
+    position: absolute;
+    top: 3px;
+    right: -2px;
+  }
+
+  .nc-sp-amount-block {
+    margin: 25px 1px 18px;
+  }
+
+  .nc-sp-amount-block > p {
+    color: var(--sp-muted);
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .nc-sp-amount-line {
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: 60px;
+  }
+
+  .nc-sp-amount {
+    letter-spacing: -0.15px;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 50px;
+    font-weight: 600;
+    line-height: 56px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+  }
+
+  .nc-sp-amount > span {
+    color: var(--sp-muted);
+    letter-spacing: -0.8px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .nc-sp-balance {
+    color: var(--sp-muted);
+    font-size: 12px;
+    line-height: 17px;
+    text-align: right;
+    padding-bottom: 4px;
+  }
+
+  .nc-sp-balance strong {
+    color: var(--sp-ink);
+    font-weight: 500;
+    display: block;
+  }
+
+  .nc-sp-actions {
+    gap: 6px;
+    min-height: 53px;
+    padding: 8px 13px 9px;
+  }
+
+  .nc-sp-actions > span {
+    color: var(--sp-muted);
+    margin-right: auto;
+    font-size: 12.5px;
+  }
+
+  .nc-sp-actions strong {
+    color: var(--sp-ink);
+  }
+
+  .nc-sp-cancel-btn {
+    height: 34px;
+    color: var(--sp-muted);
+    margin-right: 6px;
+    padding-inline: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+  }
+
+  .nc-sp-cancel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .nc-sp-pay-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sp-ink);
+    width: 170px;
+    height: 34px;
+    color: var(--sp-paper);
+    box-shadow: var(--shadow-action);
+    border-radius: 8px;
+    flex-shrink: 0;
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.32s, transform 0.16s;
+  }
+
+  .nc-sp-pay-btn[data-confirmed='true'] {
+    background: color-mix(in oklch, var(--color-positive) 48%, var(--sp-paper));
+    color: var(--sp-ink);
+  }
+
+  .nc-sp-pay-btn:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  .nc-sp-pay-label {
+    animation: nc-sp-label-arrive 0.32s var(--sp-ease-sheet) both;
+  }
+
+  .nc-sp-sr-only {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+  }
+
+  @media (hover: hover) {
+    .nc-sp-tray
+      :is(
+        .nc-sp-choice,
+        .nc-sp-detail-row,
+        .nc-sp-day-grid button:not([aria-pressed='true']),
+        .nc-sp-month-nav,
+        .nc-sp-cancel-btn
+      ):not(:disabled):hover {
+      background: var(--sp-tile);
+    }
+  }
+
+  @media (width <= 410px) {
+    .nc-sp-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto 146px;
+      gap: 3px;
+      padding-inline: 7px;
+    }
+
+    .nc-sp-pay-btn {
+      width: 100%;
+    }
+
+    .nc-sp-cancel-btn {
+      margin: 0;
+      padding-inline: 6px;
+    }
+
+    .nc-sp-actions > span {
+      font-size: 12px;
+    }
+
+    .nc-sp-recipient {
+      gap: 7px;
+    }
+
+    .nc-sp-card {
+      padding-inline: 14px;
+    }
+  }
+
+  @keyframes nc-sp-label-arrive {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nc-sp-tray *,
+    .nc-sp-tray *::before,
+    .nc-sp-tray *::after {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+    }
+  }
+}

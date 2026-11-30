@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent } from 'react';
+import { useRef, type KeyboardEvent, type ReactElement } from 'react';
 import './PillGroup.css';
 
 export interface PillOption<T extends string = string> {
@@ -15,17 +15,16 @@ export interface PillGroupProps<T extends string = string> {
   ariaLabel?: string;
 }
 
-/** Accessible segmented capsule selector with spring press feedback and 44px touch target. */
 export function PillGroup<T extends string = string>({
   options,
   value,
   onChange,
   size = 'md',
   ariaLabel = 'Options',
-}: PillGroupProps<T>) {
+}: PillGroupProps<T>): ReactElement {
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const handleKeyDown = (index: number, event: KeyboardEvent<HTMLButtonElement>) => {
+  const handleKeyDown = (index: number, event: KeyboardEvent<HTMLButtonElement>): void => {
     if (options.length === 0) return;
 
     let nextIndex = -1;

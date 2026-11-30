@@ -66,6 +66,41 @@
         "--layer-sunken-mix"
       ],
       "dependencies": ["Surface"]
+    },
+    {
+      "name": "SchedulePaymentCard",
+      "category": "components",
+      "description": "Interactive payment scheduling tray with fluid height transitions, multi-level drill-down sheets, and calendar picker.",
+      "files": [
+        "src/components/SchedulePaymentCard/SchedulePaymentCard.tsx",
+        "src/components/SchedulePaymentCard/SchedulePaymentCard.css",
+        "src/components/SchedulePaymentCard/ScheduleSection.tsx",
+        "src/components/SchedulePaymentCard/ScheduleSection.css",
+        "src/components/SchedulePaymentCard/SchedulePickers.tsx",
+        "src/components/SchedulePaymentCard/SchedulePickers.css",
+        "src/components/SchedulePaymentCard/icons.tsx",
+        "src/components/SchedulePaymentCard/SchedulePaymentCard.stories.tsx"
+      ],
+      "cssVars": [
+        "--layer-fg",
+        "--layer-mid",
+        "--layer-sunken-mix",
+        "--color-text-primary",
+        "--color-text-secondary",
+        "--color-border-subtle",
+        "--color-border-strong",
+        "--color-brand-primary",
+        "--color-selection-soft",
+        "--color-positive",
+        "--color-switch-track",
+        "--shadow-card",
+        "--shadow-sheet",
+        "--shadow-action",
+        "--shadow-thumb",
+        "--hit-target-min",
+        "--radius-pill"
+      ],
+      "dependencies": []
     }
   ]
 }

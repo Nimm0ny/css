@@ -1,17 +1,23 @@
-import { useId } from 'react';
+import { useId, type ReactElement } from 'react';
 import { Surface } from '../Surface/Surface';
 import './MetricSparkCard.css';
+
+export type MetricTrend = 'up' | 'down' | 'neutral';
 
 export interface MetricSparkCardProps {
   label: string;
   value: string | number;
   unit?: string;
   delta?: string;
-  trend?: 'up' | 'down' | 'neutral';
+  trend?: MetricTrend;
   series: readonly number[];
 }
 
-function buildSparkPath(series: readonly number[], width: number, height: number) {
+function buildSparkPath(
+  series: readonly number[],
+  width: number,
+  height: number,
+): { line: string; area: string } {
   if (series.length < 2) {
     const midY = height / 2;
     return {
@@ -40,7 +46,6 @@ function buildSparkPath(series: readonly number[], width: number, height: number
   return { line, area };
 }
 
-/** Lightweight stat card with pure SVG sparkline adapting to OKLCH theme tokens. */
 export function MetricSparkCard({
   label,
   value,
@@ -48,7 +53,7 @@ export function MetricSparkCard({
   delta,
   trend = 'neutral',
   series,
-}: MetricSparkCardProps) {
+}: MetricSparkCardProps): ReactElement {
   const gradId = useId();
   const width = 200;
   const height = 44;

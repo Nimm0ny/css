@@ -1,0 +1,216 @@
+@layer recipes {
+  .nc-sp-schedule {
+    isolation: isolate;
+    border-radius: 20px;
+    position: relative;
+  }
+
+  .nc-sp-schedule::before {
+    content: '';
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--sp-edge);
+    opacity: 0;
+    transition: opacity 0.32s;
+    position: absolute;
+    inset: 0;
+  }
+
+  .nc-sp-schedule[data-open='true']::before {
+    opacity: 1;
+  }
+
+  .nc-sp-schedule-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 63px;
+    padding: 10px 14px 10px 12px;
+    position: relative;
+  }
+
+  .nc-sp-schedule-head::before {
+    content: '';
+    z-index: -1;
+    background: color-mix(in oklch, var(--sp-card), var(--sp-ink) 2.5%);
+    border-radius: 19px;
+    transition: opacity 0.32s;
+    position: absolute;
+    inset: 0;
+  }
+
+  .nc-sp-schedule[data-open='true'] > .nc-sp-schedule-head::before {
+    opacity: 0;
+  }
+
+  .nc-sp-cal-tile {
+    background: var(--sp-paper);
+    width: 34px;
+    height: 34px;
+    box-shadow: 0 1px 2px var(--sp-edge);
+    border-radius: 10px;
+    flex: none;
+    place-items: center;
+    transition: background 0.28s, box-shadow 0.28s;
+    display: grid;
+  }
+
+  .nc-sp-schedule[data-open='true'] .nc-sp-cal-tile {
+    background: var(--sp-tile);
+    box-shadow: none;
+  }
+
+  .nc-sp-cal-glyph {
+    flex: none;
+    display: inline-flex;
+    position: relative;
+  }
+
+  .nc-sp-cal-glyph::after {
+    content: '';
+    background: radial-gradient(circle at 1px 1px, currentColor 0.65px, transparent 0.9px) 0 0 / 3px 2.6px;
+    width: 7px;
+    height: 4px;
+    position: absolute;
+    top: 8px;
+    left: 5px;
+  }
+
+  .nc-sp-schedule-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nc-sp-schedule-label label {
+    letter-spacing: -0.16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 19px;
+    display: block;
+  }
+
+  .nc-sp-schedule-label p {
+    margin-top: 2px;
+    color: var(--sp-muted);
+    font-size: 12px;
+    line-height: 17px;
+    animation: nc-sp-label-arrive 0.32s var(--sp-ease-sheet) both;
+  }
+
+  .nc-sp-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 23px;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--color-switch-track);
+    transition: background-color 0.2s var(--sp-ease-sheet);
+  }
+
+  .nc-sp-switch::after {
+    content: '';
+    position: absolute;
+    inset-block: calc((var(--hit-target-min) - 100%) / -2);
+    inset-inline: -4px;
+  }
+
+  .nc-sp-switch[aria-checked='true'] {
+    background: var(--sp-ink);
+  }
+
+  .nc-sp-switch-thumb {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--sp-paper);
+    box-shadow: var(--shadow-thumb);
+    transform: translateX(0);
+    transition: transform 0.38s var(--sp-ease-sheet);
+  }
+
+  .nc-sp-switch[aria-checked='true'] .nc-sp-switch-thumb {
+    transform: translateX(17px);
+  }
+
+  .nc-sp-height-frame {
+    transition: height 0.56s var(--sp-ease-sheet);
+    border-radius: 0 0 20px 20px;
+    position: relative;
+    overflow: clip;
+  }
+
+  .nc-sp-screens {
+    position: relative;
+  }
+
+  .nc-sp-screen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    filter: blur(2px);
+    transition:
+      opacity 0.12s ease-out,
+      transform 0.16s ease-out,
+      filter 0.14s,
+      visibility 0s linear 0.16s;
+    position: absolute;
+    inset: 0 0 auto;
+    transform: translateY(-5px);
+  }
+
+  .nc-sp-screen[data-visible='true'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    filter: none;
+    transition:
+      opacity 0.26s ease-out 65ms,
+      transform 0.47s var(--sp-ease-sheet) 40ms,
+      filter 0.32s,
+      visibility 0s;
+    position: relative;
+    transform: none;
+  }
+
+  .nc-sp-summary {
+    color: var(--sp-muted);
+    padding: 11px 14px 13px;
+    font-size: 12.5px;
+    line-height: 17px;
+  }
+
+  .nc-sp-summary strong {
+    color: var(--sp-ink);
+  }
+
+  .nc-sp-instant-summary {
+    padding: 12px 4px 0;
+  }
+
+  @keyframes nc-sp-label-arrive {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateY(-3px);
+    }
+  }
+
+  @keyframes nc-sp-row-arrive {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes nc-sp-title-arrive {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateX(-8px);
+    }
+  }
+}

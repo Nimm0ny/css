@@ -5,7 +5,7 @@
 ## 1. CSS 分层与零冗余约束
 
 - 样式严格组织在 `@layer reset, tokens, primitives, recipes;` 四层中，入口为 [`src/styles/index.css`](src/styles/index.css)。
-- **严禁引入 Tailwind CSS**，严禁引入外部 Web 字体，严禁在组件 CSS 中硬编码十六进制裸色值。
+- **严禁引入 Tailwind CSS**，严禁引入外部 Web 字体，严禁在组件 CSS 中硬编码十六进制、RGB 或裸 OKLCH 色值。
 - 所有颜色、圆角、间距、动效与阴影必须消费 `tokens.css` 中的语义化 CSS 变量，确保外部宿主（如 `sikao`）覆写变量时无缝适配。
 
 ## 2. OKLCH 三主题与表面层次
